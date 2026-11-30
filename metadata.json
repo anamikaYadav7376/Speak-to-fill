@@ -1,0 +1,10 @@
+{
+  "name": "Speak-to-Fill",
+  "description": "Voice-guided Hindi and Hinglish government form filling assistant that asks questions aloud, listens to answers, confirms each entry, and prepares a print-ready form.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
