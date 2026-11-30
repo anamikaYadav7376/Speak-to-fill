@@ -110,6 +110,58 @@ The assistant guides applicants through standard scholarship and welfare eligibi
 
 ---
 
+## 🐳 Docker Setup
+
+You can run the application containerized with **Docker** or **Docker Compose** without needing Node.js installed on your host machine.
+
+### Method 1: Using Docker Compose (Recommended)
+
+1. Make sure your `.env` file exists and has your `GEMINI_API_KEY`:
+   ```bash
+   cp .env.example .env
+   # Edit .env and paste your GEMINI_API_KEY
+   ```
+
+2. Build and start the container:
+   ```bash
+   docker compose up --build
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+To stop the container:
+```bash
+docker compose down
+```
+
+---
+
+### Method 2: Using the Docker CLI
+
+1. Build the production Docker image:
+   ```bash
+   docker build -t speak-to-fill .
+   ```
+
+2. Run the container:
+   ```bash
+   docker run -d \
+     --name speak-to-fill \
+     -p 3000:3000 \
+     --env-file .env \
+     speak-to-fill
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000).
+
+To view logs or stop the container:
+```bash
+docker logs -f speak-to-fill
+docker stop speak-to-fill && docker rm speak-to-fill
+```
+
+---
+
 ## 🛠️ Available Scripts
 
 | Command | Description |
@@ -127,6 +179,9 @@ The assistant guides applicants through standard scholarship and welfare eligibi
 
 ```text
 speak-to-fill/
+├── Dockerfile              # Multi-stage production Docker build
+├── docker-compose.yml      # Docker Compose configuration
+├── .dockerignore           # Files excluded from Docker builds
 ├── server.ts               # Express & WebSocket server, Gemini Live session manager
 ├── index.html              # HTML entry point
 ├── package.json            # Node.js project configuration and dependencies
